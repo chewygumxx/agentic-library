@@ -103,7 +103,7 @@ jobs:
 
             - name: Setup Bun and Node
               if: steps.branch.outputs.exists == 'true'
-              uses: jdx/mise-action@v4
+              uses: jdx/mise-action@v5
 
             # Scripts off: prepare's sync, in CI, refuses to change
             # skills-lock.json, which is the point here.
