@@ -1,10 +1,11 @@
 ---
 ctime: 2026-11-02
-mtime: 2026-11-18
+mtime: 2026-12-10
 spdx: GPL-3.0-only
 title: agentic-library
 description: >-
-  Curated agent asset catalogue prioritising harness and model compatibility.
+  Archived. Its skills now live with what they serve, in chewygumxx/shared-config
+  and chewygumxx/dotfiles.
 ---
 
 <!--
@@ -16,75 +17,26 @@ description: >-
 
 # agentic-library
 
-Deployable agent assets for provision of terse context that is both model aware
-and harness invariant. Models with greater reasoning capacity are not burdened
-with the context catered to and available for lower reasoning models. Assets are
-crafted to not depend, nor even consider the feature difference between
-harnesses.
+> [!IMPORTANT]
+> Archived. Each skill moved, with its history, to the package or repository
+> of what it serves, and the `@chewygumxx/skill-<name>` npm packages are
+> deprecated.
 
-## Skills
+| Skill                            | Now in                                                                                                              |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `managing-worktrunk-worktrees`   | [`@chewygumxx/worktrunk-config`](https://github.com/chewygumxx/shared-config/tree/main/packages/worktrunk-config)   |
+| `configuring-mise-tasks`         | [`@chewygumxx/mise-tasks-config`](https://github.com/chewygumxx/shared-config/tree/main/packages/mise-tasks-config) |
+| `writing-usage-specs`            | [`@chewygumxx/mise-tasks-config`](https://github.com/chewygumxx/shared-config/tree/main/packages/mise-tasks-config) |
+| `mapping-tests`                  | [`@chewygumxx/mise-tasks-config`](https://github.com/chewygumxx/shared-config/tree/main/packages/mise-tasks-config) |
+| `managing-git-worktrees`         | [`@chewygumxx/build-config`](https://github.com/chewygumxx/shared-config/tree/main/packages/build-config)           |
+| `creating-bun-repositories`      | [`@chewygumxx/common-config`](https://github.com/chewygumxx/shared-config/tree/main/packages/common-config)         |
+| `authoring-agent-skills`         | [`@chewygumxx/agentic-library`](https://github.com/chewygumxx/shared-config/tree/main/packages/agentic-library)     |
+| `managing-dotfiles-with-chezmoi` | [chewygumxx/dotfiles](https://github.com/chewygumxx/dotfiles/tree/main/skills)                                      |
+| `coordinating-agents`            | [chewygumxx/dotfiles](https://github.com/chewygumxx/dotfiles/tree/main/skills)                                      |
+| `compacting-context`             | [chewygumxx/dotfiles](https://github.com/chewygumxx/dotfiles/tree/main/skills)                                      |
+| `configuring-code-environment`   | [chewygumxx/dotfiles](https://github.com/chewygumxx/dotfiles/tree/main/skills)                                      |
 
-| Skill                            | For                                                  |
-| -------------------------------- | ---------------------------------------------------- |
-| `compacting-context`             | Writing and rating a compaction's instructions       |
-| `configuring-code-environment`   | Configuring Claude Code CLI environment variables    |
-| `configuring-mise-tasks`         | Writing and naming a repository's mise tasks alike   |
-| `coordinating-agents`            | Running agents within their context and usage limits |
-| `managing-dotfiles-with-chezmoi` | Changing and applying dotfiles managed by chezmoi    |
-| `managing-git-worktrees`         | Making git worktrees that come out whole             |
-| `managing-worktrunk-worktrees`   | Managing worktrees and their setup with Worktrunk    |
-| `mapping-tests`                  | Mapping each test file to a mise task                |
-| `publishing-skills-to-npm`       | Publishing skills to npm with trusted publishing     |
-| `writing-usage-specs`            | Writing CLI specs in KDL and generating from them    |
-
-Install all of them, or one, into a project, or with `--global` for every
-project:
-
-```sh
-bunx skills add chewygumxx/agentic-library
-bunx skills add chewygumxx/agentic-library --skill mapping-tests --global
-```
-
-Or depend on a skill's npm package, `@chewygumxx/skill-<skill>`, and link
-it on every install, kept to the version your lockfile pins:
-
-```json
-{
-  "scripts": {
-    "prepare": "skills experimental_sync --agent claude-code codex --yes"
-  },
-  "devDependencies": {
-    "@chewygumxx/skill-mapping-tests": "^0.0.2",
-    "skills": "^1.7.6"
-  }
-}
-```
-
-The skill is linked by its own name, as `.agents/skills/mapping-tests`.
-`compacting-context` is not published yet.
-
-`coordinating-agents` is configured by a roster in your agent instructions
-and states what each of its parts needs. See its
-[`SKILL.md`](./skills/coordinating-agents/SKILL.md).
-
-A skill here must stand alone once copied out of this repository:
-`tests/skills.test.mts` fails one that links outside itself, or that still
-names the project it was imported from.
-
-## Development
-
-- `mise install` installs the pinned tools, then the git hooks, which
-  [hk](https://hk.jdx.dev) runs from `.config/hk.pkl`. Run it once after
-  cloning, before your first commit.
-- `mise run skills` fetches the third-party skills listed under `skills`
-  in `package.json`, at the commits pinned there, into `.agents/skills/`
-  and `.claude/skills/`. Run it once after cloning: both directories are
-  gitignored, and `bun install` only relinks skills already fetched.
-  This repository's own skills are linked there too, from their
-  workspace packages, so an agent working here uses them as written.
-- `mise run test` runs the tests; `mise run check` runs them and every
-  other check CI runs, linting the staged files alone, or every file
-  with `--all`; `mise run commit` composes a commit. `mise tasks` lists
-  the rest. `bun run check` runs `mise run check --all`, for CI.
+`publishing-skills-to-npm` is retired: a skill now ships in the package of the
+tool it serves, as `authoring-agent-skills` describes.
 
 <!-- vim:set expandtab shiftwidth=2 filetype=markdown foldlevel=3: -->
